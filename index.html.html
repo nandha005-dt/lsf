@@ -1,0 +1,938 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg0:#0a0a0f;--bg1:#111118;--bg2:#1a1a24;--bg3:#22222f;--bg4:#2a2a3a;
+--border:#2e2e42;--border2:#3d3d58;
+--text1:#f0f0ff;--text2:#a0a0c0;--text3:#6060a0;
+--accent:#7c6ff7;--accent2:#5b55d4;--accentg:#3d3a8a;
+--green:#22d374;--greenbg:#0d2a1a;--greenborder:#1a4a2d;
+--red:#f75c5c;--redbg:#2a0d0d;--redborder:#4a1a1a;
+--amber:#f7b955;--amberbg:#2a1d0a;--amberborder:#4a3010;
+--blue:#55a8f7;--bluebg:#0d1a2a;--blueborder:#1a3050;
+--radius:10px;--radius-sm:6px;--radius-lg:16px;
+}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg0);color:var(--text1);min-height:100vh;overflow-x:hidden}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,select,textarea{font-family:inherit;outline:none;background:var(--bg3);border:1px solid var(--border);color:var(--text1);border-radius:var(--radius-sm);padding:9px 12px;font-size:13px;width:100%;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+input::placeholder{color:var(--text3)}
+
+/* NAV */
+.nav{background:var(--bg1);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.logo-dot{width:32px;height:32px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.logo-txt{font-size:16px;font-weight:700;letter-spacing:-.3px}
+.logo-sub{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;line-height:1}
+.nav-btns{display:flex;gap:4px;align-items:center}
+.nav-btn{padding:6px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;color:var(--text2);background:none;border:none;transition:all .15s}
+.nav-btn:hover{background:var(--bg3);color:var(--text1)}
+.nav-btn.active{background:var(--accentg);color:var(--accent);border:1px solid var(--border2)}
+.nav-pill{background:var(--accent);color:#fff;padding:7px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;transition:background .15s}
+.nav-pill:hover{background:var(--accent2)}
+
+/* LAYOUT */
+.page{display:none;animation:fadeIn .3s ease}
+.page.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.container{max-width:1100px;margin:0 auto;padding:24px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* CARDS */
+.card{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+
+/* STAT CARDS */
+.stat{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat-val{font-size:28px;font-weight:700;color:var(--text1);display:block}
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+
+/* BUTTONS */
+.btn{padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;transition:all .18s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--accent);color:#fff;border:none}
+.btn-primary:hover{background:var(--accent2)}
+.btn-ghost{background:var(--bg3);color:var(--text2);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--border2);color:var(--text1)}
+.btn-danger{background:var(--redbg);color:var(--red);border:1px solid var(--redborder)}
+.btn-sm{padding:5px 12px;font-size:12px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:100px}
+.badge-green{background:var(--greenbg);color:var(--green);border:1px solid var(--greenborder)}
+.badge-red{background:var(--redbg);color:var(--red);border:1px solid var(--redborder)}
+.badge-amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberborder)}
+.badge-blue{background:var(--bluebg);color:var(--blue);border:1px solid var(--blueborder)}
+.badge-purple{background:var(--accentg);color:var(--accent);border:1px solid var(--border2)}
+
+/* FORM */
+.form-group{margin-bottom:14px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;border-bottom:1px solid var(--border);background:var(--bg2)}
+td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:middle}
+tr:hover td{background:var(--bg2);color:var(--text1)}
+tr:last-child td{border-bottom:none}
+
+/* AVATAR */
+.avatar{width:36px;height:36px;border-radius:10px;background:var(--accentg);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0}
+.avatar-sm{width:28px;height:28px;border-radius:7px;font-size:11px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 100%);border-bottom:1px solid var(--border);padding:40px 20px}
+.hero-inner{max-width:1100px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accentg);border:1px solid var(--border2);border-radius:100px;padding:5px 14px;font-size:12px;color:var(--accent);margin-bottom:20px}
+.hero h1{font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-.5px;line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:15px;color:var(--text2);max-width:480px;line-height:1.7;margin-bottom:28px}
+.search-row{display:flex;gap:10px;max-width:520px}
+.search-row input{background:var(--bg2);border-color:var(--border2);font-size:14px;padding:12px 16px}
+.search-row button{background:var(--accent);color:#fff;padding:12px 22px;border-radius:var(--radius-sm);font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s}
+.search-row button:hover{background:var(--accent2)}
+
+/* SECTION */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.section-title{font-size:18px;font-weight:700}
+.see-all{font-size:13px;color:var(--accent);background:none;border:none;padding:0}
+.see-all:hover{text-decoration:underline}
+
+/* PROVIDER CARD */
+.pcard{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;transition:border-color .2s,background .2s;cursor:pointer}
+.pcard:hover{border-color:var(--border2);background:var(--bg2)}
+.pcard-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pcard-icon{width:48px;height:48px;background:var(--bg3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid var(--border);flex-shrink:0}
+.pcard-name{font-size:15px;font-weight:700;color:var(--text1)}
+.pcard-type{font-size:12px;color:var(--text3);text-transform:capitalize;margin-top:2px}
+.pcard-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pstat{background:var(--bg2);border-radius:8px;padding:9px;text-align:center;border:1px solid var(--border)}
+.pstat-val{font-size:16px;font-weight:700;color:var(--text1);display:block}
+.pstat-val.purple{color:var(--accent)}
+.pstat-val.green{color:var(--green)}
+.pstat-label{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);display:block;margin-top:2px}
+.stars{color:var(--amber);font-size:13px;letter-spacing:-1px}
+
+/* SERVICE CARD */
+.scard{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .2s;cursor:pointer}
+.scard:hover{border-color:var(--border2);background:var(--bg2)}
+.scard-bar{height:3px;background:linear-gradient(90deg,var(--accent),var(--blue))}
+.scard-body{padding:18px}
+.scard-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.scard-icon{width:42px;height:42px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.scard-title{font-size:14px;font-weight:700;color:var(--text1);line-height:1.3}
+.scard-cat{font-size:11px;color:var(--text3);text-transform:capitalize;margin-top:2px}
+.scard-price{font-size:18px;font-weight:700;color:var(--accent);text-align:right}
+.scard-punit{font-size:10px;color:var(--text3)}
+.scard-desc{font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scard-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border)}
+
+/* BOOKING CARD */
+.bcard{background:var(--bg1);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px;margin-bottom:12px;display:flex;gap:16px;align-items:flex-start;transition:border-color .2s}
+.bcard:hover{border-color:var(--border2)}
+.bcard-info{flex:1;min-width:0}
+.bcard-title{font-size:15px;font-weight:700;color:var(--text1);margin-bottom:6px}
+.bcard-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--text2)}
+.bcard-actions{display:flex;gap:8px;flex-shrink:0}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:66px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--bg2);border:1px solid var(--border2);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--text1);animation:toastIn .3s ease,toastOut .35s ease 2.65s forwards;pointer-events:auto;max-width:280px}
+.toast.success{border-left-color:var(--green)}
+.toast.error{border-left-color:var(--red)}
+.toast.warning{border-left-color:var(--amber)}
+@keyframes toastIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateX(110%)}}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:var(--bg1);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:28px;max-width:480px;width:100%;animation:fadeIn .25s ease;max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-title{font-size:18px;font-weight:700}
+.modal-close{background:var(--bg3);border:1px solid var(--border);color:var(--text2);width:32px;height:32px;border-radius:50%;font-size:16px;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{color:var(--text1)}
+
+/* ONLINE DOT */
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse-dot 2s ease infinite}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(34,211,116,.5)}50%{box-shadow:0 0 0 5px rgba(34,211,116,0)}}
+
+/* DB STATUS */
+.db-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:6px 20px;display:flex;align-items:center;gap:20px;font-size:11px;color:var(--text3)}
+.db-stat{display:flex;align-items:center;gap:5px}
+.db-stat span{color:var(--text2);font-weight:600}
+
+/* FILTER CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{padding:6px 14px;border-radius:100px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--bg2);color:var(--text2);transition:all .15s}
+.chip:hover,.chip.active{background:var(--accentg);border-color:var(--border2);color:var(--accent)}
+
+/* HISTORY TIMELINE */
+.timeline{position:relative;padding-left:20px}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--border)}
+.t-item{position:relative;padding:0 0 18px 18px}
+.t-item::before{content:'';position:absolute;left:-5px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid var(--bg0)}
+.t-date{font-size:11px;color:var(--text3);margin-bottom:4px}
+.t-content{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.t-title{font-size:13px;font-weight:600;color:var(--text1);margin-bottom:4px}
+.t-sub{font-size:12px;color:var(--text2)}
+
+@media(max-width:680px){
+.grid2,.grid3,.grid4{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.bcard{flex-direction:column}
+}
+</style>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="logo-dot">🏠</div>
+    <div>
+      <div class="logo-txt">LocalServe</div>
+      <div class="logo-sub">Live Platform</div>
+    </div>
+  </div>
+  <div class="nav-btns">
+    <button class="nav-btn active" onclick="nav('home',this)">Home</button>
+    <button class="nav-btn" onclick="nav('services',this)">Services</button>
+    <button class="nav-btn" onclick="nav('providers',this)">Providers</button>
+    <button class="nav-btn" onclick="nav('bookings',this)">Bookings</button>
+    <button class="nav-btn" onclick="nav('history',this)">History</button>
+    <button class="nav-btn" onclick="nav('database',this)">Database</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)">
+      <span class="online-dot"></span> Live
+    </div>
+    <button class="nav-pill" onclick="openModal('auth')">Sign In</button>
+  </div>
+</nav>
+
+<div class="db-bar" id="dbBar">
+  <div class="db-stat">DB <span id="dbStatus">Connecting...</span></div>
+  <div class="db-stat">Users: <span id="dbUsers">0</span></div>
+  <div class="db-stat">Providers: <span id="dbProviders">0</span></div>
+  <div class="db-stat">Services: <span id="dbServices">0</span></div>
+  <div class="db-stat">Bookings: <span id="dbBookings">0</span></div>
+  <div class="db-stat" style="margin-left:auto">Last sync: <span id="dbSync">—</span></div>
+</div>
+
+<!-- HOME -->
+<div class="page show" id="page-home">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="online-dot"></span> Always Online — Powered by Live Database</div>
+      <h1>Find Local Services<br><span>Instantly Near You</span></h1>
+      <p>Connect with verified providers. All data stored securely and accessible 24/7.</p>
+      <div class="search-row">
+        <input type="text" id="heroSearch" placeholder="Search services, providers..." />
+        <button onclick="doSearch()">Search</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid4" style="margin-bottom:28px" id="homeStats"></div>
+
+    <div class="section-head">
+      <div class="section-title">Latest Services</div>
+      <button class="see-all" onclick="nav('services',null)">View all →</button>
+    </div>
+    <div class="grid3" id="homeServiceCards" style="margin-bottom:28px"></div>
+
+    <div class="section-head">
+      <div class="section-title">Top Providers</div>
+      <button class="see-all" onclick="nav('providers',null)">View all →</button>
+    </div>
+    <div class="grid4" id="homeProviderCards"></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="section-title">All Services</div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('addService')">+ Add Service</button>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <input type="text" id="serviceSearch" placeholder="Search services..." style="max-width:300px" oninput="renderServices()" />
+      <select id="serviceCatFilter" style="max-width:180px;background:var(--bg2)" onchange="renderServices()">
+        <option value="">All Categories</option>
+        <option>Plumber</option><option>Electrician</option><option>Carpenter</option>
+        <option>Painter</option><option>Cleaner</option><option>Mechanic</option>
+        <option>Gardener</option><option>AC Repair</option><option>Other</option>
+      </select>
+    </div>
+    <div class="grid3" id="serviceGrid"></div>
+  </div>
+</div>
+
+<!-- PROVIDERS -->
+<div class="page" id="page-providers">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="section-title">Service Providers</div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('addProvider')">+ Register Provider</button>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <input type="text" id="providerSearch" placeholder="Search providers..." style="max-width:300px" oninput="renderProviders()" />
+      <select id="providerTypeFilter" style="max-width:180px;background:var(--bg2)" onchange="renderProviders()">
+        <option value="">All Types</option>
+        <option>Plumber</option><option>Electrician</option><option>Carpenter</option>
+        <option>Painter</option><option>Cleaner</option><option>Mechanic</option>
+        <option>Gardener</option><option>AC Repair</option><option>Other</option>
+      </select>
+    </div>
+    <div class="grid4" id="providerGrid"></div>
+  </div>
+</div>
+
+<!-- BOOKINGS -->
+<div class="page" id="page-bookings">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="section-title">Bookings</div>
+      <button class="btn btn-primary btn-sm" onclick="openModal('addBooking')">+ New Booking</button>
+    </div>
+    <div class="chips" id="bookingChips">
+      <button class="chip active" onclick="filterBookings('all',this)">All</button>
+      <button class="chip" onclick="filterBookings('pending',this)">Pending</button>
+      <button class="chip" onclick="filterBookings('confirmed',this)">Confirmed</button>
+      <button class="chip" onclick="filterBookings('completed',this)">Completed</button>
+      <button class="chip" onclick="filterBookings('cancelled',this)">Cancelled</button>
+    </div>
+    <div id="bookingList"></div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div class="page" id="page-history">
+  <div class="container">
+    <div class="section-title" style="margin-bottom:20px">Activity History</div>
+    <div class="grid2">
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:12px">Recent Actions</div>
+        <div class="timeline" id="historyTimeline"></div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:14px">Stats Overview</div>
+          <div id="historyStats"></div>
+        </div>
+        <div class="card">
+          <div style="font-size:13px;font-weight:600;color:var(--text2);margin-bottom:14px">Top Categories</div>
+          <div id="historyCats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DATABASE -->
+<div class="page" id="page-database">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="section-title">Live Database</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)">
+        <span class="online-dot"></span> Connected · Auto-syncing
+      </div>
+    </div>
+    <div class="grid4" style="margin-bottom:24px" id="dbStatsCards"></div>
+    <div class="grid2" style="margin-bottom:24px">
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:16px">Users Collection</div>
+        <div class="table-wrap"><table id="usersTable">
+          <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Location</th><th>Joined</th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <div style="font-size:14px;font-weight:700;margin-bottom:16px">Providers Collection</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Business</th><th>Type</th><th>Rating</th><th>Status</th></tr></thead>
+          <tbody id="providersBody"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:16px">Bookings Collection</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>Service</th><th>User</th><th>Provider</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody id="bookingsBody"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modal" style="display:none" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+const DB = {
+  users: [],
+  providers: [],
+  services: [],
+  bookings: [],
+  history: [],
+
+  save() {
+    try {
+      localStorage.setItem('lsdb', JSON.stringify({
+        users: this.users,
+        providers: this.providers,
+        services: this.services,
+        bookings: this.bookings,
+        history: this.history
+      }));
+    } catch(e) {}
+  },
+
+  load() {
+    try {
+      const d = JSON.parse(localStorage.getItem('lsdb') || '{}');
+      this.users = d.users || [];
+      this.providers = d.providers || [];
+      this.services = d.services || [];
+      this.bookings = d.bookings || [];
+      this.history = d.history || [];
+    } catch(e) {}
+    if (!this.users.length) this.seed();
+  },
+
+  seed() {
+    this.users = [
+      {id:'u1',name:'Arjun Mehta',email:'arjun@email.com',phone:'9876543210',location:'Mumbai, MH',role:'user',joined:'2026-01-15'},
+      {id:'u2',name:'Priya Sharma',email:'priya@email.com',phone:'9876543211',location:'Chennai, TN',role:'user',joined:'2026-02-01'},
+      {id:'u3',name:'Ravi Kumar',email:'ravi@plumb.co',phone:'9876543212',location:'Mumbai, MH',role:'provider',joined:'2026-01-10'},
+      {id:'u4',name:'Anita Singh',email:'anita@clean.co',phone:'9876543213',location:'Delhi, DL',role:'provider',joined:'2026-01-20'},
+      {id:'u5',name:'Mohan Das',email:'mohan@cool.co',phone:'9876543214',location:'Hyderabad, TS',role:'provider',joined:'2026-02-05'},
+    ];
+    this.providers = [
+      {id:'p1',userId:'u3',business:'Ravi Plumbing Co.',type:'Plumber',exp:12,rate:1200,unit:'job',rating:4.8,reviews:32,available:true,location:'Mumbai',desc:'Expert pipe repairs and installations.'},
+      {id:'p2',userId:'u4',business:'SparkClean Services',type:'Cleaner',exp:5,rate:2500,unit:'day',rating:4.7,reviews:89,available:false,location:'Delhi',desc:'Deep cleaning for homes and offices.'},
+      {id:'p3',userId:'u5',business:'CoolBreeze HVAC',type:'AC Repair',exp:10,rate:800,unit:'job',rating:4.5,reviews:63,available:true,location:'Hyderabad',desc:'AC servicing and gas refill specialists.'},
+      {id:'p4',userId:'u3',business:'Sharma Electricals',type:'Electrician',exp:8,rate:600,unit:'hr',rating:4.9,reviews:47,available:true,location:'Mumbai',desc:'Full electrical wiring and repairs.'},
+    ];
+    this.services = [
+      {id:'s1',providerId:'p1',title:'Bathroom Pipe Repair',category:'Plumber',price:1500,unit:'per job',desc:'Expert repair for all bathroom plumbing issues.',location:'Mumbai',rating:4.8,reviews:32},
+      {id:'s2',providerId:'p4',title:'Full Home Wiring',category:'Electrician',price:8000,unit:'fixed',desc:'Complete electrical wiring for homes.',location:'Mumbai',rating:4.9,reviews:47},
+      {id:'s3',providerId:'p2',title:'Deep Home Cleaning',category:'Cleaner',price:2500,unit:'per day',desc:'Thorough cleaning of entire home.',location:'Delhi',rating:4.7,reviews:89},
+      {id:'s4',providerId:'p3',title:'AC Service & Gas Refill',category:'AC Repair',price:800,unit:'per job',desc:'Complete AC maintenance and gas top-up.',location:'Hyderabad',rating:4.5,reviews:63},
+      {id:'s5',providerId:'p1',title:'Kitchen Drain Unclogging',category:'Plumber',price:600,unit:'per job',desc:'Fast drain clearing service.',location:'Mumbai',rating:4.7,reviews:18},
+      {id:'s6',providerId:'p4',title:'Electrical Panel Upgrade',category:'Electrician',price:4500,unit:'fixed',desc:'Safe panel upgrade for modern loads.',location:'Mumbai',rating:4.8,reviews:25},
+    ];
+    this.bookings = [
+      {id:'b1',serviceId:'s2',userId:'u1',providerId:'p4',date:'2026-05-10T10:00',address:'12 MG Road Mumbai',status:'confirmed',amount:8000,created:'2026-05-01'},
+      {id:'b2',serviceId:'s3',userId:'u2',providerId:'p2',date:'2026-05-08T09:00',address:'45 Anna Nagar Chennai',status:'pending',amount:2500,created:'2026-05-02'},
+      {id:'b3',serviceId:'s4',userId:'u1',providerId:'p3',date:'2026-04-20T14:00',address:'78 Jubilee Hills Hyderabad',status:'completed',amount:800,created:'2026-04-18'},
+      {id:'b4',serviceId:'s1',userId:'u2',providerId:'p1',date:'2026-04-10T11:00',address:'33 CP Delhi',status:'cancelled',amount:1500,created:'2026-04-08'},
+    ];
+    this.history = [
+      {time:'2026-05-03 14:22',action:'New booking created','detail':'Full Home Wiring — ₹8,000',type:'booking'},
+      {time:'2026-05-02 11:05',action:'Provider registered','detail':'SparkClean Services joined',type:'provider'},
+      {time:'2026-05-01 09:30',action:'Service listed','detail':'AC Service & Gas Refill — ₹800',type:'service'},
+      {time:'2026-04-28 16:40',action:'Booking completed','detail':'Deep Home Cleaning — ₹2,500',type:'completed'},
+      {time:'2026-04-25 13:15',action:'New user signed up','detail':'Arjun Mehta — Mumbai',type:'user'},
+    ];
+    this.save();
+  },
+
+  addHistory(action, detail, type) {
+    const now = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    const time = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    this.history.unshift({time, action, detail, type});
+    if (this.history.length > 50) this.history.pop();
+    this.save();
+  }
+};
+
+const ICONS = {Plumber:'🔧',Electrician:'⚡',Carpenter:'🪵',Painter:'🎨',Cleaner:'🧹',Mechanic:'🔩',Gardener:'🌱','AC Repair':'❄️',Other:'🛠️'};
+const STATUS_BADGE = {pending:'badge-amber',confirmed:'badge-blue',completed:'badge-green',cancelled:'badge-red'};
+const STATUS_ICON = {pending:'⏳',confirmed:'✅',completed:'🎉',cancelled:'✕'};
+let bookingFilter = 'all';
+
+function stars(r) {
+  const full = Math.round(r);
+  return '★'.repeat(full) + '☆'.repeat(5-full);
+}
+
+function initl(name) {
+  return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+}
+
+function toast(msg, type='') {
+  const wrap = document.getElementById('toasts');
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>el.remove(), 3100);
+}
+
+function nav(page, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('page-'+page).classList.add('show');
+  if (btn) {
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  if (page==='services') renderServices();
+  if (page==='providers') renderProviders();
+  if (page==='bookings') renderBookings();
+  if (page==='history') renderHistory();
+  if (page==='database') renderDatabase();
+}
+
+function updateDbBar() {
+  document.getElementById('dbStatus').innerHTML = '<span style="color:var(--green)">● Online</span>';
+  document.getElementById('dbUsers').textContent = DB.users.length;
+  document.getElementById('dbProviders').textContent = DB.providers.length;
+  document.getElementById('dbServices').textContent = DB.services.length;
+  document.getElementById('dbBookings').textContent = DB.bookings.length;
+  const now = new Date();
+  document.getElementById('dbSync').textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+}
+
+function renderHome() {
+  const stats = [
+    {label:'Total Users', val:DB.users.length, color:'var(--accent)'},
+    {label:'Providers', val:DB.providers.length, color:'var(--green)'},
+    {label:'Services', val:DB.services.length, color:'var(--blue)'},
+    {label:'Bookings', val:DB.bookings.length, color:'var(--amber)'},
+  ];
+  document.getElementById('homeStats').innerHTML = stats.map(s=>`
+    <div class="stat">
+      <span class="stat-val" style="color:${s.color}">${s.val}</span>
+      <div class="stat-label">${s.label}</div>
+    </div>`).join('');
+
+  const svcs = DB.services.slice(0,6);
+  document.getElementById('homeServiceCards').innerHTML = svcs.map(serviceCard).join('') || '<div style="color:var(--text3);padding:20px">No services yet</div>';
+
+  const provs = DB.providers.slice(0,4);
+  document.getElementById('homeProviderCards').innerHTML = provs.map(providerCard).join('') || '<div style="color:var(--text3);padding:20px">No providers yet</div>';
+}
+
+function serviceCard(s) {
+  const prov = DB.providers.find(p=>p.id===s.providerId)||{business:'Unknown'};
+  const icon = ICONS[s.category]||'🛠️';
+  return `<div class="scard">
+    <div class="scard-bar"></div>
+    <div class="scard-body">
+      <div class="scard-top">
+        <div style="display:flex;align-items:flex-start;gap:10px;flex:1">
+          <div class="scard-icon">${icon}</div>
+          <div>
+            <div class="scard-title">${s.title}</div>
+            <div class="scard-cat">${s.category}</div>
+          </div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div class="scard-price">₹${s.price.toLocaleString()}</div>
+          <div class="scard-punit">${s.unit}</div>
+        </div>
+      </div>
+      <div class="scard-desc">${s.desc}</div>
+      <div class="scard-footer">
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--text2)">${prov.business}</div>
+          <div style="font-size:11px;color:var(--text3)">📍 ${s.location}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="stars" style="font-size:12px">${stars(s.rating||4.5)}</div>
+          <div style="font-size:11px;color:var(--text3)">(${s.reviews||0})</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;margin-top:12px;padding:8px" onclick="quickBook('${s.id}')">Book Now</button>
+    </div>
+  </div>`;
+}
+
+function providerCard(p) {
+  const icon = ICONS[p.type]||'🛠️';
+  return `<div class="pcard">
+    <div class="pcard-top">
+      <div class="pcard-icon">${icon}</div>
+      <div style="flex:1;min-width:0">
+        <div class="pcard-name">${p.business}</div>
+        <div class="pcard-type">${p.type}</div>
+      </div>
+      <span class="badge ${p.available?'badge-green':'badge-red'}">${p.available?'● Live':'○ Busy'}</span>
+    </div>
+    <div class="pcard-stats">
+      <div class="pstat"><span class="pstat-val">${p.exp}yr</span><span class="pstat-label">Exp</span></div>
+      <div class="pstat"><span class="pstat-val purple">₹${p.rate}</span><span class="pstat-label">${p.unit}</span></div>
+      <div class="pstat"><span class="pstat-val green">${p.rating}</span><span class="pstat-label">Rating</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px">
+      <span class="stars">${stars(p.rating)}</span>
+      <span style="font-size:11px;color:var(--text3)">(${p.reviews})</span>
+    </div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:12px">📍 ${p.location}</div>
+    <button class="btn btn-ghost" style="width:100%;font-size:12px" onclick="toast('Viewing ${p.business.replace(/'/g,'&apos;')} profile')">View Profile</button>
+  </div>`;
+}
+
+function renderServices() {
+  const q = (document.getElementById('serviceSearch')||{}).value?.toLowerCase()||'';
+  const cat = (document.getElementById('serviceCatFilter')||{}).value||'';
+  const filtered = DB.services.filter(s=>
+    (!q || s.title.toLowerCase().includes(q) || s.category.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)) &&
+    (!cat || s.category===cat)
+  );
+  const grid = document.getElementById('serviceGrid');
+  if (grid) grid.innerHTML = filtered.length ? filtered.map(serviceCard).join('') : '<div style="color:var(--text3);padding:40px;text-align:center;grid-column:span 3">No services found</div>';
+}
+
+function renderProviders() {
+  const q = (document.getElementById('providerSearch')||{}).value?.toLowerCase()||'';
+  const type = (document.getElementById('providerTypeFilter')||{}).value||'';
+  const filtered = DB.providers.filter(p=>
+    (!q || p.business.toLowerCase().includes(q) || p.location.toLowerCase().includes(q)) &&
+    (!type || p.type===type)
+  );
+  const grid = document.getElementById('providerGrid');
+  if (grid) grid.innerHTML = filtered.length ? filtered.map(providerCard).join('') : '<div style="color:var(--text3);padding:40px;text-align:center;grid-column:span 4">No providers found</div>';
+}
+
+function renderBookings() {
+  const filtered = bookingFilter==='all' ? DB.bookings : DB.bookings.filter(b=>b.status===bookingFilter);
+  const el = document.getElementById('bookingList');
+  if (!el) return;
+  if (!filtered.length) { el.innerHTML = `<div style="text-align:center;padding:60px;color:var(--text3)">No ${bookingFilter==='all'?'':bookingFilter} bookings</div>`; return; }
+  el.innerHTML = filtered.map(b=>{
+    const svc = DB.services.find(s=>s.id===b.serviceId)||{title:'Service'};
+    const usr = DB.users.find(u=>u.id===b.userId)||{name:'User'};
+    const prov = DB.providers.find(p=>p.id===b.providerId)||{business:'Provider'};
+    const dateStr = new Date(b.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+    return `<div class="bcard">
+      <div class="bcard-info">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span class="badge ${STATUS_BADGE[b.status]}">${STATUS_ICON[b.status]} ${b.status}</span>
+          <span style="font-size:11px;color:var(--text3)">#${b.id}</span>
+        </div>
+        <div class="bcard-title">${svc.title}</div>
+        <div class="bcard-meta">
+          <span>📅 ${dateStr}</span>
+          <span>👤 ${usr.name}</span>
+          <span>🏢 ${prov.business}</span>
+          <span>📍 ${b.address}</span>
+          <span>💰 ₹${b.amount.toLocaleString()}</span>
+        </div>
+      </div>
+      <div class="bcard-actions">
+        ${b.status==='pending'?`<button class="btn btn-ghost btn-sm" onclick="updateBooking('${b.id}','confirmed')">Confirm</button><button class="btn btn-danger btn-sm" onclick="updateBooking('${b.id}','cancelled')">Cancel</button>`:''}
+        ${b.status==='confirmed'?`<button class="btn btn-primary btn-sm" onclick="updateBooking('${b.id}','completed')">Complete</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function updateBooking(id, status) {
+  const b = DB.bookings.find(x=>x.id===id);
+  if (b) { b.status=status; DB.save(); DB.addHistory(`Booking ${status}`, `#${id}`, status); renderBookings(); updateDbBar(); toast(`Booking marked as ${status}`, status==='completed'?'success':status==='cancelled'?'error':''); }
+}
+
+function filterBookings(f, btn) {
+  bookingFilter = f;
+  document.querySelectorAll('#bookingChips .chip').forEach(c=>c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderBookings();
+}
+
+function renderHistory() {
+  const tl = document.getElementById('historyTimeline');
+  if (tl) tl.innerHTML = DB.history.slice(0,8).map(h=>`
+    <div class="t-item">
+      <div class="t-date">${h.time}</div>
+      <div class="t-content">
+        <div class="t-title">${h.action}</div>
+        <div class="t-sub">${h.detail}</div>
+      </div>
+    </div>`).join('');
+
+  const hs = document.getElementById('historyStats');
+  if (hs) {
+    const total = DB.bookings.length;
+    const completed = DB.bookings.filter(b=>b.status==='completed').length;
+    const revenue = DB.bookings.filter(b=>b.status==='completed').reduce((a,b)=>a+b.amount,0);
+    hs.innerHTML = [
+      {l:'Total Bookings', v:total, c:'var(--accent)'},
+      {l:'Completed', v:completed, c:'var(--green)'},
+      {l:'Total Revenue', v:'₹'+revenue.toLocaleString(), c:'var(--amber)'},
+    ].map(s=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:13px;color:var(--text2)">${s.l}</span>
+      <span style="font-size:14px;font-weight:700;color:${s.c}">${s.v}</span>
+    </div>`).join('');
+  }
+
+  const hc = document.getElementById('historyCats');
+  if (hc) {
+    const cats = {};
+    DB.services.forEach(s=>{cats[s.category]=(cats[s.category]||0)+1});
+    hc.innerHTML = Object.entries(cats).map(([k,v])=>`
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+        <span>${ICONS[k]||'🛠️'}</span>
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+            <span style="color:var(--text2)">${k}</span><span style="color:var(--text1);font-weight:600">${v}</span>
+          </div>
+          <div style="background:var(--bg3);border-radius:3px;height:4px">
+            <div style="background:var(--accent);width:${Math.round(v/DB.services.length*100)}%;height:4px;border-radius:3px"></div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+}
+
+function renderDatabase() {
+  const cards = [
+    {l:'Users',v:DB.users.length,c:'var(--accent)'},
+    {l:'Providers',v:DB.providers.length,c:'var(--green)'},
+    {l:'Services',v:DB.services.length,c:'var(--blue)'},
+    {l:'Bookings',v:DB.bookings.length,c:'var(--amber)'},
+  ];
+  const dc = document.getElementById('dbStatsCards');
+  if (dc) dc.innerHTML = cards.map(c=>`<div class="stat"><span class="stat-val" style="color:${c.c}">${c.v}</span><div class="stat-label">${c.l}</div></div>`).join('');
+
+  const ub = document.getElementById('usersBody');
+  if (ub) ub.innerHTML = DB.users.map(u=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:8px"><div class="avatar avatar-sm">${initl(u.name)}</div> ${u.name}</div></td>
+    <td style="color:var(--text3)">${u.email}</td>
+    <td><span class="badge ${u.role==='provider'?'badge-blue':'badge-purple'}">${u.role}</span></td>
+    <td>${u.location}</td>
+    <td style="color:var(--text3)">${u.joined}</td>
+  </tr>`).join('');
+
+  const pb = document.getElementById('providersBody');
+  if (pb) pb.innerHTML = DB.providers.map(p=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:8px">${ICONS[p.type]||'🛠️'} ${p.business}</div></td>
+    <td>${p.type}</td>
+    <td><span class="stars" style="font-size:11px">${stars(p.rating)}</span> ${p.rating}</td>
+    <td><span class="badge ${p.available?'badge-green':'badge-red'}">${p.available?'Online':'Offline'}</span></td>
+  </tr>`).join('');
+
+  const bb = document.getElementById('bookingsBody');
+  if (bb) bb.innerHTML = DB.bookings.map(b=>{
+    const svc=DB.services.find(s=>s.id===b.serviceId)||{title:'—'};
+    const usr=DB.users.find(u=>u.id===b.userId)||{name:'—'};
+    const prov=DB.providers.find(p=>p.id===b.providerId)||{business:'—'};
+    return `<tr>
+      <td style="color:var(--text3);font-size:11px">${b.id}</td>
+      <td>${svc.title}</td>
+      <td>${usr.name}</td>
+      <td>${prov.business}</td>
+      <td style="color:var(--text3)">${b.date.replace('T',' ')}</td>
+      <td style="color:var(--amber)">₹${b.amount.toLocaleString()}</td>
+      <td><span class="badge ${STATUS_BADGE[b.status]}">${b.status}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function doSearch() {
+  const q = document.getElementById('heroSearch').value;
+  if (q) {
+    document.querySelector('.nav-btn:nth-child(2)').click();
+    nav('services', document.querySelector('.nav-btn:nth-child(2)'));
+    setTimeout(()=>{
+      const si = document.getElementById('serviceSearch');
+      if (si) { si.value=q; renderServices(); }
+    },100);
+  }
+}
+
+function quickBook(serviceId) {
+  const s = DB.services.find(x=>x.id===serviceId);
+  if (!s) return;
+  openModal('addBooking', serviceId);
+}
+
+function openModal(type, data) {
+  const box = document.getElementById('modalBox');
+  if (type==='auth') {
+    box.innerHTML = `
+      <div class="modal-head"><div class="modal-title">Sign In / Register</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div style="display:flex;background:var(--bg2);border-radius:var(--radius-sm);padding:4px;margin-bottom:22px">
+        <button class="btn" style="flex:1;background:var(--accent);color:#fff;border-radius:6px" id="tLogin">Sign In</button>
+        <button class="btn btn-ghost" style="flex:1;border:none" id="tReg" onclick="switchAuthTab()">Register</button>
+      </div>
+      <div id="authForm">
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="aEmail" placeholder="you@example.com" /></div>
+        <div class="form-group"><label class="form-label">Password</label><input type="password" id="aPass" placeholder="••••••••" /></div>
+        <button class="btn btn-primary" style="width:100%;padding:12px" onclick="fakeAuth()">Sign In</button>
+      </div>`;
+  } else if (type==='addService') {
+    box.innerHTML = `
+      <div class="modal-head"><div class="modal-title">Add New Service</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="form-group"><label class="form-label">Service Title *</label><input id="sTitle" placeholder="e.g. Bathroom Pipe Repair" /></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Category *</label><select id="sCat" style="background:var(--bg3)">
+          <option>Plumber</option><option>Electrician</option><option>Carpenter</option><option>Painter</option><option>Cleaner</option><option>Mechanic</option><option>Gardener</option><option>AC Repair</option><option>Other</option>
+        </select></div>
+        <div class="form-group"><label class="form-label">Price (₹) *</label><input type="number" id="sPrice" placeholder="1500" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Price Unit</label><select id="sUnit" style="background:var(--bg3)"><option>per job</option><option>per hour</option><option>per day</option><option>fixed</option></select></div>
+        <div class="form-group"><label class="form-label">Location</label><input id="sLoc" placeholder="City" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Description *</label><textarea id="sDesc" rows="3" placeholder="Describe this service..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;padding:12px" onclick="saveService()">Save Service</button>`;
+  } else if (type==='addProvider') {
+    box.innerHTML = `
+      <div class="modal-head"><div class="modal-title">Register Provider</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Name *</label><input id="pName" placeholder="Your name" /></div>
+        <div class="form-group"><label class="form-label">Email *</label><input id="pEmail" type="email" placeholder="email@example.com" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Business Name *</label><input id="pBiz" placeholder="ABC Plumbing Co." /></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Service Type *</label><select id="pType" style="background:var(--bg3)">
+          <option>Plumber</option><option>Electrician</option><option>Carpenter</option><option>Painter</option><option>Cleaner</option><option>Mechanic</option><option>Gardener</option><option>AC Repair</option><option>Other</option>
+        </select></div>
+        <div class="form-group"><label class="form-label">Experience (yrs) *</label><input type="number" id="pExp" placeholder="5" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Base Rate (₹)</label><input type="number" id="pRate" placeholder="600" /></div>
+        <div class="form-group"><label class="form-label">Location</label><input id="pLoc" placeholder="City" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><textarea id="pDesc" rows="2" placeholder="Brief intro..."></textarea></div>
+      <button class="btn btn-primary" style="width:100%;padding:12px" onclick="saveProvider()">Register Provider</button>`;
+  } else if (type==='addBooking') {
+    const svcs = DB.services;
+    const users = DB.users.filter(u=>u.role==='user');
+    const preService = data || '';
+    box.innerHTML = `
+      <div class="modal-head"><div class="modal-title">New Booking</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+      <div class="form-group"><label class="form-label">Service *</label><select id="bSvc" style="background:var(--bg3)">
+        ${svcs.map(s=>`<option value="${s.id}" ${s.id===preService?'selected':''}>${s.title} — ₹${s.price.toLocaleString()}</option>`).join('')}
+      </select></div>
+      <div class="form-group"><label class="form-label">Customer *</label><select id="bUser" style="background:var(--bg3)">
+        ${users.map(u=>`<option value="${u.id}">${u.name}</option>`).join('')}
+      </select></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date & Time *</label><input type="datetime-local" id="bDate" style="background:var(--bg3);color-scheme:dark" /></div>
+        <div class="form-group"><label class="form-label">Status</label><select id="bStatus" style="background:var(--bg3)"><option>pending</option><option>confirmed</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Address *</label><input id="bAddr" placeholder="Full service address" /></div>
+      <button class="btn btn-primary" style="width:100%;padding:12px" onclick="saveBooking()">Confirm Booking</button>`;
+  }
+  document.getElementById('modal').style.display='flex';
+}
+
+function closeModal() { document.getElementById('modal').style.display='none'; }
+
+function switchAuthTab() {
+  const box = document.getElementById('modalBox');
+  box.innerHTML = `
+    <div class="modal-head"><div class="modal-title">Create Account</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;background:var(--bg2);border-radius:var(--radius-sm);padding:4px;margin-bottom:22px">
+      <button class="btn btn-ghost" style="flex:1;border:none" onclick="openModal('auth')">Sign In</button>
+      <button class="btn" style="flex:1;background:var(--accent);color:#fff;border-radius:6px">Register</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Full Name *</label><input id="rName" placeholder="John Doe" /></div>
+      <div class="form-group"><label class="form-label">Phone</label><input id="rPhone" placeholder="+91 99999 99999" /></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email *</label><input type="email" id="rEmail" placeholder="you@example.com" /></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Password *</label><input type="password" id="rPass" placeholder="Min 6 chars" /></div>
+      <div class="form-group"><label class="form-label">Location</label><input id="rLoc" placeholder="City, State" /></div>
+    </div>
+    <div class="form-group"><label class="form-label">Role</label><select id="rRole" style="background:var(--bg3)"><option value="user">Customer</option><option value="provider">Provider</option></select></div>
+    <button class="btn btn-primary" style="width:100%;padding:12px" onclick="saveUser()">Create Account</button>`;
+  document.getElementById('modal').style.display='flex';
+}
+
+function fakeAuth() {
+  closeModal();
+  toast('Signed in successfully!', 'success');
+}
+
+function saveUser() {
+  const name = document.getElementById('rName')?.value.trim();
+  const email = document.getElementById('rEmail')?.value.trim();
+  const role = document.getElementById('rRole')?.value;
+  const loc = document.getElementById('rLoc')?.value.trim();
+  const phone = document.getElementById('rPhone')?.value.trim();
+  if (!name || !email) { toast('Name and email required', 'error'); return; }
+  const id = 'u' + Date.now();
+  const today = new Date().toISOString().split('T')[0];
+  DB.users.push({id,name,email,phone,location:loc||'—',role,joined:today});
+  DB.save(); updateDbBar();
+  DB.addHistory('New user registered', `${name} — ${role}`, 'user');
+  closeModal(); renderHome();
+  toast(`Welcome, ${name}! Account created.`, 'success');
+}
+
+function saveProvider() {
+  const name = document.getElementById('pName')?.value.trim();
+  const email = document.getElementById('pEmail')?.value.trim();
+  const biz = document.getElementById('pBiz')?.value.trim();
+  const type = document.getElementById('pType')?.value;
+  const exp = parseInt(document.getElementById('pExp')?.value)||0;
+  const rate = parseInt(document.getElementById('pRate')?.value)||500;
+  const loc = document.getElementById('pLoc')?.value.trim();
+  const desc = document.getElementById('pDesc')?.value.trim();
+  if (!name || !biz) { toast('Name and business name required', 'error'); return; }
+  const uid = 'u'+Date.now();
+  const pid = 'p'+Date.now();
+  const today = new Date().toISOString().split('T')[0];
+  DB.users.push({id:uid,name,email:email||name.toLowerCase().replace(' ','.')+('@lsv.co'),phone:'—',location:loc||'—',role:'provider',joined:today});
+  DB.providers.push({id:pid,userId:uid,business:biz,type,exp,rate,unit:'job',rating:0,reviews:0,available:true,location:loc||'—',desc:desc||''});
+  DB.save(); updateDbBar();
+  DB.addHistory('Provider registered', `${biz} (${type})`, 'provider');
+  closeModal(); renderHome(); renderProviders();
+  toast(`${biz} registered as provider!`, 'success');
+}
+
+function saveService() {
+  const title = document.getElementById('sTitle')?.value.trim();
+  const cat = document.getElementById('sCat')?.value;
+  const price = parseInt(document.getElementById('sPrice')?.value)||0;
+  const unit = document.getElementById('sUnit')?.value;
+  const loc = document.getElementById('sLoc')?.value.trim();
+  const desc = document.getElementById('sDesc')?.value.trim();
+  if (!title || !desc || !price) { toast('Fill all required fields', 'error'); return; }
+  const prov = DB.providers[0];
+  const id = 's'+Date.now();
+  DB.services.push({id,providerId:prov?.id||'p1',title,category:cat,price,unit,desc,location:loc||'—',rating:4.5,reviews:0});
+  DB.save(); updateDbBar();
+  DB.addHistory('Service listed', `${title} — ₹${price.toLocaleString()}`, 'service');
+  closeModal(); renderHome(); renderServices();
+  toast(`Service "${title}" added!`, 'success');
+}
+
+function saveBooking() {
+  const svcId = document.getElementById('bSvc')?.value;
+  const userId = document.getElementById('bUser')?.value;
+  const date = document.getElementById('bDate')?.value;
+  const status = document.getElementById('bStatus')?.value;
+  const addr = document.getElementById('bAddr')?.value.trim();
+  if (!svcId || !date || !addr) { toast('Fill all required fields', 'error'); return; }
+  const svc = DB.services.find(s=>s.id===svcId);
+  const prov = DB.providers.find(p=>p.id===svc?.providerId);
+  const id = 'b'+Date.now();
+  DB.bookings.unshift({id,serviceId:svcId,userId,providerId:prov?.id||'p1',date,address:addr,status,amount:svc?.price||0,created:new Date().toISOString().split('T')[0]});
+  DB.save(); updateDbBar();
+  DB.addHistory('New booking', `${svc?.title||'Service'} — ₹${(svc?.price||0).toLocaleString()}`, 'booking');
+  closeModal(); renderHome(); renderBookings();
+  toast('Booking confirmed!', 'success');
+}
+
+function init() {
+  DB.load();
+  renderHome();
+  updateDbBar();
+  setInterval(updateDbBar, 30000);
+}
+
+init();
+</script>

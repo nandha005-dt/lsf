@@ -1,0 +1,776 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--b0:#07070e;--b1:#0e0e1a;--b2:#151522;--b3:#1c1c2e;--b4:#24243a;--b5:#2e2e48;
+--br:#252538;--br2:#383858;--br3:#484868;
+--t1:#ededff;--t2:#8888b8;--t3:#4a4a78;
+--pu:#7c6ff7;--pu2:#5b55d4;--pug:#1e1c40;--pub:#3a3280;
+--gr:#22d374;--grb:#0b1e14;--grbr:#1a4a30;
+--rd:#f75c5c;--rdb:#1e0b0b;--rdbr:#4a1a1a;
+--am:#f7b955;--amb:#1e1500;--ambr:#4a3200;
+--bl:#55a8f7;--blb:#0a1620;--blbr:#1a3a58;
+--cy:#22d3d3;--cyb:#0a1e1e;--cybr:#1a4848;
+}
+body{font-family:system-ui,sans-serif;background:var(--b0);color:var(--t1);overflow-x:hidden}
+button{cursor:pointer;font-family:inherit;border:none;outline:none;transition:all .15s}
+input,select,textarea{font-family:inherit;background:var(--b3);border:1px solid var(--br);color:var(--t1);border-radius:8px;padding:9px 13px;font-size:13px;width:100%;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--pu)}
+input::placeholder,textarea::placeholder{color:var(--t3)}
+select option{background:var(--b2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;border:none;cursor:pointer;transition:all .15s}
+.b-pu{background:var(--pu);color:#fff}.b-pu:hover{background:var(--pu2)}
+.b-gr{background:var(--grb);color:var(--gr);border:1px solid var(--grbr)}.b-gr:hover{background:#0f2820}
+.b-rd{background:var(--rdb);color:var(--rd);border:1px solid var(--rdbr)}.b-rd:hover{background:#261010}
+.b-gh{background:var(--b3);color:var(--t2);border:1px solid var(--br)}.b-gh:hover{color:var(--t1);border-color:var(--br2)}
+.b-am{background:var(--amb);color:var(--am);border:1px solid var(--ambr)}
+.bsm{padding:5px 12px;font-size:12px}
+.bxs{padding:4px 9px;font-size:11px;border-radius:6px}
+.bfull{width:100%;padding:11px}
+
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:100px}
+.bg-pu{background:var(--pug);color:var(--pu);border:1px solid var(--pub)}
+.bg-gr{background:var(--grb);color:var(--gr);border:1px solid var(--grbr)}
+.bg-rd{background:var(--rdb);color:var(--rd);border:1px solid var(--rdbr)}
+.bg-am{background:var(--amb);color:var(--am);border:1px solid var(--ambr)}
+.bg-bl{background:var(--blb);color:var(--bl);border:1px solid var(--blbr)}
+.bg-cy{background:var(--cyb);color:var(--cy);border:1px solid var(--cybr)}
+
+.av{border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+
+.pulse{animation:pulseA 2s infinite}
+@keyframes pulseA{0%,100%{box-shadow:0 0 0 0 rgba(34,211,116,.5)}50%{box-shadow:0 0 0 4px rgba(34,211,116,0)}}
+.blink{animation:blinkA .4s ease 3}
+@keyframes blinkA{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+.screen{display:none}
+.screen.on{display:block}
+.fadein{animation:fdin .3s ease}
+@keyframes fdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.app-shell{display:grid;grid-template-columns:1fr 1fr;min-height:640px;border:1px solid var(--br);border-radius:16px;overflow:hidden}
+
+.panel{display:flex;flex-direction:column;height:640px}
+.p-user{background:var(--b0)}
+.p-prov{background:#05050c;border-left:2px solid var(--br)}
+
+.pnav{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--br);background:var(--b1);flex-shrink:0}
+.pnav-brand{display:flex;align-items:center;gap:8px}
+.brand-sq{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pnav-right{display:flex;align-items:center;gap:8px}
+.notif-wrap{position:relative}
+.notif-icon{width:30px;height:30px;background:var(--b3);border:1px solid var(--br);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+.notif-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--rd);border:2px solid var(--b0);font-size:9px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center}
+
+.tabs{display:flex;gap:2px;padding:8px 12px;border-bottom:1px solid var(--br);background:var(--b1);flex-shrink:0}
+.tab{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;color:var(--t3);background:none;border:none;cursor:pointer;transition:all .15s;position:relative}
+.tab.on{color:var(--t1);background:var(--b3)}
+.tab.on.pu{color:var(--pu);background:var(--pug)}
+.tab.on.gr{color:var(--gr);background:var(--grb)}
+.tab-dot{position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--rd)}
+
+.pscroll{flex:1;overflow-y:auto;padding:12px}
+.pscroll::-webkit-scrollbar{width:3px}
+.pscroll::-webkit-scrollbar-thumb{background:var(--br2);border-radius:2px}
+
+.card{background:var(--b1);border:1px solid var(--br);border-radius:12px;padding:16px}
+.csm{background:var(--b2);border:1px solid var(--br);border-radius:10px;padding:12px}
+
+.divider{font-size:11px;color:var(--t3);text-align:center;padding:10px 0;position:relative}
+.divider::before,.divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:var(--br)}
+.divider::before{left:0}.divider::after{right:0}
+
+.msg-bubble{max-width:80%;padding:9px 13px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:6px;word-break:break-word}
+.msg-user{background:var(--pu);color:#fff;border-radius:12px 12px 3px 12px;margin-left:auto}
+.msg-prov{background:var(--b3);color:var(--t1);border:1px solid var(--br);border-radius:12px 12px 12px 3px}
+.msg-sys{background:var(--b3);border:1px solid var(--br2);color:var(--t2);font-size:12px;border-radius:8px;padding:8px 12px;text-align:center;margin:6px auto}
+.msg-time{font-size:10px;color:var(--t3);margin-top:2px}
+
+.chat-area{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column}
+.chat-area::-webkit-scrollbar{width:3px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--br2);border-radius:2px}
+.chat-input-row{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--br);background:var(--b1);flex-shrink:0}
+.chat-input{flex:1;background:var(--b2);border:1px solid var(--br);border-radius:20px;padding:8px 14px;font-size:13px;color:var(--t1);resize:none;outline:none;transition:border-color .15s;min-height:36px;max-height:80px}
+.chat-input:focus{border-color:var(--pu)}
+.send-btn{width:36px;height:36px;background:var(--pu);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:14px;transition:background .15s}
+.send-btn:hover{background:var(--pu2)}
+
+.req-card{background:var(--b2);border:1px solid var(--br);border-radius:10px;margin-bottom:10px;overflow:hidden;transition:border-color .15s}
+.req-card:hover{border-color:var(--br2)}
+.req-card.pend{border-left:3px solid var(--am)}
+.req-card.acc{border-left:3px solid var(--gr)}
+.req-card.dec{border-left:3px solid var(--rd)}
+.req-body{padding:12px}
+.req-actions{padding:10px 12px;border-top:1px solid var(--br);background:var(--b1);display:flex;gap:8px;align-items:center}
+
+.svc-pick{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--b2);border:1px solid var(--br);border-radius:8px;cursor:pointer;margin-bottom:6px;transition:all .15s}
+.svc-pick:hover{border-color:var(--br2)}
+.svc-pick.sel{background:var(--pug);border-color:var(--pub)}
+.svc-chk{width:18px;height:18px;border-radius:4px;border:1.5px solid var(--br2);background:var(--b3);display:flex;align-items:center;justify-content:center;font-size:11px;margin-left:auto;flex-shrink:0;transition:all .15s;color:transparent}
+.svc-pick.sel .svc-chk{background:var(--pu);border-color:var(--pu);color:#fff}
+
+.prov-card{background:var(--b2);border:1px solid var(--br);border-radius:10px;padding:13px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.prov-card:hover{border-color:var(--br2)}
+
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sm-stat{background:var(--b2);border:1px solid var(--br);border-radius:8px;padding:10px;text-align:center}
+.sm-stat-v{font-size:20px;font-weight:700;display:block}
+.sm-stat-l{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+
+.typing-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--t2);animation:typingA 1.2s infinite}
+@keyframes typingA{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:580px;padding:28px;text-align:center}
+.w-logo{width:56px;height:56px;background:var(--pu);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px}
+
+.role-row{display:flex;background:var(--b2);border:1px solid var(--br);border-radius:8px;padding:3px;margin-bottom:18px;max-width:300px;width:100%}
+.role-btn{flex:1;padding:8px;border-radius:6px;font-size:13px;font-weight:600;color:var(--t3);background:none;border:none;cursor:pointer;transition:all .2s}
+.role-btn.on{background:var(--pu);color:#fff}
+
+.login-box{background:var(--b2);border:1px solid var(--br);border-radius:14px;padding:20px;max-width:300px;width:100%}
+.form-lbl{display:block;font-size:11px;font-weight:600;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.fg{margin-bottom:12px}
+
+.cat-title{font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 6px}
+
+.confirm-overlay{background:rgba(0,0,0,.65);border-radius:12px;padding:20px;margin-bottom:12px}
+</style>
+
+<h2 class="sr-only">LocalServe — full interaction platform with real-time chat between users and service providers</h2>
+
+<div id="loginScreen">
+<div class="welcome">
+  <div class="w-logo">🏠</div>
+  <div style="font-size:20px;font-weight:700;margin-bottom:6px">LocalServe</div>
+  <div style="font-size:13px;color:var(--t2);margin-bottom:22px;max-width:260px;line-height:1.6">Real-time interaction between customers and service providers</div>
+  <div class="role-row">
+    <button class="role-btn on" id="rBtnUser" onclick="setR('user')">Customer</button>
+    <button class="role-btn" id="rBtnProv" onclick="setR('provider')">Provider</button>
+  </div>
+  <div class="login-box">
+    <div class="fg"><label class="form-lbl">Your name</label><input id="lName" placeholder="Enter your name" /></div>
+    <div class="fg" id="bizField" style="display:none"><label class="form-lbl">Business name</label><input id="lBiz" placeholder="e.g. Ravi Plumbing Co." /></div>
+    <button class="btn b-pu bfull" onclick="doLogin()">Enter Platform</button>
+    <div style="margin-top:10px;display:flex;gap:6px">
+      <button class="btn b-gh bsm" style="flex:1;font-size:11px" onclick="demo('user')">Demo: Customer</button>
+      <button class="btn b-gh bsm" style="flex:1;font-size:11px" onclick="demo('provider')">Demo: Provider</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="appScreen" class="screen">
+<div class="app-shell">
+
+  <div class="panel p-user" id="userPanel">
+    <div class="pnav">
+      <div class="pnav-brand">
+        <div class="brand-sq" style="background:var(--pu)">🏠</div>
+        <div>
+          <div style="font-size:12px;font-weight:700" id="uName">Customer</div>
+          <div style="font-size:10px;color:var(--t3)">Customer</div>
+        </div>
+      </div>
+      <div class="pnav-right">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--gr)" class="pulse"></div>
+        <div class="notif-wrap">
+          <div class="notif-icon" onclick="uShowNotifs()" title="Notifications">🔔
+            <div class="notif-badge" id="uNotifBadge" style="display:none">0</div>
+          </div>
+        </div>
+        <button class="btn b-gh bxs" onclick="logout()">Exit</button>
+      </div>
+    </div>
+    <div class="tabs" id="uTabs">
+      <button class="tab on pu" onclick="uTab(0,this)">Browse</button>
+      <button class="tab" onclick="uTab(1,this)" id="uChatTab">Chat <span class="tab-dot" id="uChatDot" style="display:none"></span></button>
+      <button class="tab" onclick="uTab(2,this)" id="uReqTab">Requests</button>
+      <button class="tab" onclick="uTab(3,this)">Notifications</button>
+    </div>
+    <div class="pscroll" id="uContent"></div>
+  </div>
+
+  <div class="panel p-prov" id="provPanel">
+    <div class="pnav">
+      <div class="pnav-brand">
+        <div class="brand-sq" style="background:var(--gr)">🔧</div>
+        <div>
+          <div style="font-size:12px;font-weight:700" id="pName">Provider</div>
+          <div style="font-size:10px;color:var(--t3)">Service Provider</div>
+        </div>
+      </div>
+      <div class="pnav-right">
+        <div style="width:7px;height:7px;border-radius:50%;background:var(--gr)" class="pulse"></div>
+        <div class="notif-wrap">
+          <div class="notif-icon" onclick="pShowNotifs()" title="Notifications">🔔
+            <div class="notif-badge" id="pNotifBadge" style="display:none">0</div>
+          </div>
+        </div>
+        <button class="btn b-gh bxs" onclick="logout()">Exit</button>
+      </div>
+    </div>
+    <div class="tabs" id="pTabs">
+      <button class="tab on gr" onclick="pTab(0,this)">Requests</button>
+      <button class="tab" onclick="pTab(1,this)" id="pChatTab">Chat <span class="tab-dot" id="pChatDot" style="display:none"></span></button>
+      <button class="tab" onclick="pTab(2,this)">Services</button>
+      <button class="tab" onclick="pTab(3,this)">Profile</button>
+    </div>
+    <div class="pscroll" id="pContent"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+const SVC_CATS = {
+  'Plumbing':['Pipe Repair','Drain Cleaning','Tap Install','Water Heater','Leak Fix'],
+  'Electrical':['Wiring','Fan Install','Panel Upgrade','Socket Fix','Lighting'],
+  'Cleaning':['Deep Clean','Carpet Clean','Window Clean','Kitchen Clean','Bathroom'],
+  'Carpentry':['Furniture Fix','Door Repair','Cabinet Make','Shelving','Flooring'],
+  'Painting':['Interior Paint','Exterior Paint','Waterproof','Texture','Touch-up'],
+  'AC & Appliances':['AC Service','AC Install','Fridge Fix','Washing Machine','Microwave'],
+};
+
+const DB = {
+  users:[],providers:[],requests:[],messages:[],userNotifs:[],provNotifs:[],
+  provServices:[],
+};
+
+let ME = null;
+let ROLE = 'user';
+let activeProv = null;
+let uActiveTab = 0;
+let pActiveTab = 0;
+let provSvcSel = new Set();
+
+function ts(){const n=new Date();return`${n.getHours().toString().padStart(2,'0')}:${n.getMinutes().toString().padStart(2,'0')}`}
+function uid(){return 'id'+Date.now()+Math.random().toString(36).slice(2,6)}
+function initl(n){return(n||'?').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+
+function setR(r){
+  ROLE=r;
+  document.getElementById('rBtnUser').className='role-btn'+(r==='user'?' on':'');
+  document.getElementById('rBtnProv').className='role-btn'+(r==='provider'?' on':'');
+  document.getElementById('bizField').style.display=r==='provider'?'block':'none';
+}
+
+function demo(r){
+  setR(r);
+  if(r==='user'){
+    document.getElementById('lName').value='Arjun Mehta';
+  } else {
+    document.getElementById('lName').value='Ravi Kumar';
+    document.getElementById('lBiz').value='Ravi Plumbing Co.';
+    document.getElementById('bizField').style.display='block';
+  }
+  doLogin();
+}
+
+function doLogin(){
+  const name=document.getElementById('lName').value.trim();
+  if(!name){showToast('Enter your name','rd');return;}
+  if(ROLE==='user'){
+    ME={id:uid(),name,role:'user'};
+    const existing=DB.providers[0];
+    if(!existing){
+      activeProv={id:uid(),name:'Ravi Kumar',biz:'Ravi Plumbing Co.',role:'provider',services:['Pipe Repair','Drain Cleaning','Tap Install','Wiring','Fan Install'],rating:4.8,available:true};
+      DB.providers.push(activeProv);
+      DB.provServices=[...activeProv.services];
+    } else { activeProv=existing; DB.provServices=[...activeProv.services]; }
+  } else {
+    const biz=document.getElementById('lBiz')?.value.trim()||name+' Services';
+    ME={id:uid(),name,biz,role:'provider',services:[],rating:0,available:true};
+    DB.providers.push(ME);
+    activeProv=ME;
+    DB.provServices=[];
+    const demoUser={id:uid(),name:'Arjun Mehta',role:'user'};
+    DB.users.push(demoUser);
+    DB.messages.push({id:uid(),from:'user',fromName:'Arjun Mehta',to:'prov',text:'Hi! I need help with a pipe repair. Are you available today?',time:ts()});
+  }
+  document.getElementById('pName').textContent=(activeProv.biz||activeProv.name).slice(0,16);
+  document.getElementById('uName').textContent=ROLE==='user'?name:(DB.users[0]?.name||'Customer');
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appScreen').className='screen on fadein';
+  renderU();renderP();
+  if(ROLE==='provider') showToast('Welcome! Set up your services first','pu');
+  else showToast(`Welcome, ${name}!`,'gr');
+}
+
+function logout(){
+  Object.keys(DB).forEach(k=>DB[k]=[]);
+  ME=null;activeProv=null;provSvcSel=new Set();
+  document.getElementById('appScreen').className='screen';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('lName').value='';
+  if(document.getElementById('lBiz')) document.getElementById('lBiz').value='';
+  setR('user');
+}
+
+function uTab(i,btn){
+  uActiveTab=i;
+  document.querySelectorAll('#uTabs .tab').forEach((t,j)=>{t.className='tab'+(j===i?' on pu':'');if(j===i&&t.querySelector('.tab-dot'))t.querySelector('.tab-dot').style.display='none';});
+  if(i===1){document.getElementById('uChatDot').style.display='none';}
+  renderU();
+}
+
+function pTab(i,btn){
+  pActiveTab=i;
+  document.querySelectorAll('#pTabs .tab').forEach((t,j)=>{t.className='tab'+(j===i?' on gr':'');if(j===i&&t.querySelector('.tab-dot'))t.querySelector('.tab-dot').style.display='none';});
+  if(i===1){document.getElementById('pChatDot').style.display='none';}
+  renderP();
+}
+
+function renderU(){
+  const el=document.getElementById('uContent');
+  if(uActiveTab===0) el.innerHTML=uBrowse();
+  else if(uActiveTab===1) renderUChat();
+  else if(uActiveTab===2) el.innerHTML=uRequests();
+  else el.innerHTML=uNotifs();
+}
+
+function renderP(){
+  const el=document.getElementById('pContent');
+  if(pActiveTab===0) el.innerHTML=pRequests();
+  else if(pActiveTab===1) renderPChat();
+  else if(pActiveTab===2) el.innerHTML=pServices();
+  else el.innerHTML=pProfile();
+}
+
+function uBrowse(){
+  const pv=activeProv;
+  const svcs=DB.provServices||[];
+  if(!svcs.length) return `<div style="text-align:center;padding:40px 16px;color:var(--t3)"><div style="font-size:32px;margin-bottom:10px">🔍</div>Provider hasn't set up services yet</div>`;
+  let h=`<div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div class="av" style="width:42px;height:42px;font-size:14px;background:var(--grb);color:var(--gr)">${initl(pv.biz||pv.name)}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:700">${pv.biz||pv.name}</div>
+        <div style="font-size:11px;color:var(--t3)">${pv.name||''} · ${pv.rating?pv.rating+' ★':'New'}</div>
+      </div>
+      <span class="badge ${pv.available?'bg-gr':'bg-rd'}">${pv.available?'● Live':'○ Busy'}</span>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+      ${svcs.map(s=>`<span class="badge bg-bl" style="font-size:10px">${s}</span>`).join('')}
+    </div>
+    <div style="display:flex;gap:6px">
+      <button class="btn b-pu bsm" style="flex:1" onclick="openBooking()">📋 Book Service</button>
+      <button class="btn b-gh bsm" style="flex:1" onclick="uTab(1,null);scrollChat()">💬 Chat</button>
+    </div>
+  </div>
+  <div style="font-size:11px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Available services</div>`;
+  svcs.forEach(s=>{
+    h+=`<div class="csm" style="display:flex;align-items:center;gap:10px;margin-bottom:7px;cursor:pointer" onclick="openBookingFor('${s.replace(/'/g,"\\'")}')">
+      <div class="av" style="width:32px;height:32px;font-size:13px;background:var(--b3);border:1px solid var(--br);color:var(--t2)">🔧</div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">${s}</div><div style="font-size:11px;color:var(--t3)">Tap to book</div></div>
+      <button class="btn b-pu bxs">Book</button>
+    </div>`;
+  });
+  return h;
+}
+
+function openBooking(){
+  const el=document.getElementById('uContent');
+  const svcs=DB.provServices||[];
+  el.innerHTML=`<button class="btn b-gh bsm" style="margin-bottom:12px" onclick="uTab(0,null)">← Back</button>
+  <div class="card">
+    <div style="font-size:14px;font-weight:700;margin-bottom:14px">Book a Service</div>
+    <div class="fg"><label class="form-lbl">Service</label>
+    <select id="bkSvc" style="background:var(--b3)">${svcs.map(s=>`<option>${s}</option>`).join('')}</select></div>
+    <div class="fg"><label class="form-lbl">Address</label><textarea id="bkAddr" rows="2" placeholder="Your address for the visit..."></textarea></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+      <div class="fg"><label class="form-lbl">Date</label><input type="date" id="bkDate" style="color-scheme:dark" /></div>
+      <div class="fg"><label class="form-lbl">Time</label><select id="bkTime" style="background:var(--b3)"><option>Morning 8–12</option><option>Afternoon 12–4</option><option>Evening 4–8</option></select></div>
+    </div>
+    <div class="fg"><label class="form-lbl">Message to provider (optional)</label><textarea id="bkMsg" rows="2" placeholder="Describe the issue..."></textarea></div>
+    <button class="btn b-pu bfull" onclick="submitReq()">Send Booking Request</button>
+  </div>`;
+}
+
+function openBookingFor(svc){
+  openBooking();
+  setTimeout(()=>{const s=document.getElementById('bkSvc');if(s){[...s.options].forEach((o,i)=>{if(o.text===svc)s.selectedIndex=i});}},50);
+}
+
+function submitReq(){
+  const svc=document.getElementById('bkSvc')?.value;
+  const addr=document.getElementById('bkAddr')?.value.trim();
+  const date=document.getElementById('bkDate')?.value;
+  const time=document.getElementById('bkTime')?.value;
+  const msg=document.getElementById('bkMsg')?.value.trim();
+  if(!addr||!date){showToast('Address and date required','rd');return;}
+  const uname=ROLE==='user'?ME.name:(DB.users[0]?.name||'Customer');
+  const req={id:uid(),svc,addr,date,time,msg,from:uname,status:'pending',time:ts()};
+  DB.requests.push(req);
+  if(msg){
+    DB.messages.push({id:uid(),from:'user',fromName:uname,to:'prov',text:`[Booking request: ${svc}] ${msg}`,time:ts(),isReq:true,reqId:req.id});
+  }
+  DB.provNotifs.unshift({id:uid(),type:'req',reqId:req.id,text:`New booking: ${svc}`,sub:`From ${uname} · ${date} ${time}`,read:false,time:ts()});
+  updateBadges();
+  showToast('Request sent!','gr');
+  uTab(2,null);
+  renderP();
+  flashProvAlert();
+}
+
+function flashProvAlert(){
+  const dot=document.getElementById('pNotifBadge');
+  if(dot){dot.className='notif-badge blink';}
+  if(pActiveTab===0){setTimeout(()=>{document.getElementById('pContent').innerHTML=pRequests();},400);}
+}
+
+function uRequests(){
+  if(!DB.requests.length) return `<div style="text-align:center;padding:40px 16px;color:var(--t3)"><div style="font-size:32px;margin-bottom:10px">📋</div>No requests yet<br><button class="btn b-pu bsm" style="margin-top:12px" onclick="uTab(0,null)">Browse services</button></div>`;
+  let h=`<div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:10px">My Requests</div>`;
+  DB.requests.slice().reverse().forEach(r=>{
+    const scls={pending:'bg-am',accepted:'bg-gr',declined:'bg-rd'}[r.status];
+    const si={pending:'⏳',accepted:'✅',declined:'✕'}[r.status];
+    h+=`<div class="req-card ${r.status==='accepted'?'acc':r.status==='declined'?'dec':'pend'}">
+      <div class="req-body">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+          <span class="badge ${scls}">${si} ${r.status}</span>
+          <span style="font-size:11px;color:var(--t3)">${r.time}</span>
+        </div>
+        <div style="font-size:13px;font-weight:700">${r.svc}</div>
+        <div style="font-size:11px;color:var(--t3);margin-top:3px">📅 ${r.date} · ${r.time}</div>
+        <div style="font-size:11px;color:var(--t3)">📍 ${r.addr}</div>
+        ${r.status==='accepted'?`<div style="margin-top:8px;background:var(--grb);border:1px solid var(--grbr);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--gr)">Your request was accepted! ${activeProv?.biz||activeProv?.name} will arrive on ${r.date} during ${r.time}.</div>`:''}
+        ${r.status==='declined'?`<div style="margin-top:8px;background:var(--rdb);border:1px solid var(--rdbr);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--rd)">This service is unavailable. Please chat with the provider or try another time.</div>`:''}
+      </div>
+      ${r.status==='accepted'?`<div class="req-actions"><button class="btn b-pu bxs" onclick="uTab(1,null)">💬 Chat with provider</button></div>`:''}
+    </div>`;
+  });
+  return h;
+}
+
+function uNotifs(){
+  const notifs=DB.userNotifs;
+  if(!notifs.length) return `<div style="text-align:center;padding:40px 16px;color:var(--t3)"><div style="font-size:28px;margin-bottom:10px">🔔</div>No notifications yet</div>`;
+  let h=`<div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:10px">Notifications</div>
+  <div style="background:var(--b1);border:1px solid var(--br);border-radius:12px;overflow:hidden">`;
+  notifs.forEach(n=>{
+    const acls=n.type==='accepted'?'accepted':n.type==='declined'?'declined':'';
+    h+=`<div class="notif-item ${n.read?'':'unread'}" style="padding:12px 14px;border-bottom:1px solid var(--br);cursor:pointer;${n.type==='accepted'?'border-left:3px solid var(--gr);background:var(--grb)':n.type==='declined'?'border-left:3px solid var(--rd);background:var(--rdb)':''}" onclick="markURead('${n.id}')">
+      <div style="display:flex;gap:8px">
+        <span style="font-size:16px">${n.type==='accepted'?'✅':n.type==='declined'?'❌':'🔔'}</span>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:${n.type==='accepted'?'var(--gr)':n.type==='declined'?'var(--rd)':'var(--t1)'}">${n.text}</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:3px">${n.sub}</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:4px">${n.time}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  return h+'</div>';
+}
+
+function markURead(id){const n=DB.userNotifs.find(x=>x.id===id);if(n)n.read=true;updateBadges();renderU();}
+function markPRead(id){const n=DB.provNotifs.find(x=>x.id===id);if(n)n.read=true;updateBadges();renderP();}
+
+function uShowNotifs(){DB.userNotifs.forEach(n=>n.read=true);updateBadges();uTab(3,document.querySelectorAll('#uTabs .tab')[3]);}
+function pShowNotifs(){DB.provNotifs.forEach(n=>n.read=true);updateBadges();pTab(3,document.querySelectorAll('#pTabs .tab')[3]);}
+
+function pRequests(){
+  const pending=DB.requests.filter(r=>r.status==='pending');
+  const done=DB.requests.filter(r=>r.status!=='pending');
+  if(!DB.requests.length) return `<div style="text-align:center;padding:40px 16px;color:var(--t3)"><div style="font-size:32px;margin-bottom:10px">📥</div>No incoming requests yet<br><span style="font-size:11px">Set up your services so customers can book</span></div>`;
+  let h='';
+  if(pending.length){
+    h+=`<div style="font-size:11px;font-weight:700;color:var(--am);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">⏳ Pending (${pending.length})</div>`;
+    pending.forEach(r=>{
+      h+=`<div class="req-card pend" style="margin-bottom:10px">
+        <div class="req-body">
+          <div style="display:flex;align-items:flex-start;gap:8px">
+            <div class="av" style="width:36px;height:36px;font-size:12px;background:var(--pug);color:var(--pu)">${initl(r.from)}</div>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:700">${r.svc}</div>
+              <div style="font-size:11px;color:var(--t3)">From: ${r.from}</div>
+              <div style="font-size:11px;color:var(--t3)">📅 ${r.date} · ${r.time}</div>
+              <div style="font-size:11px;color:var(--t3)">📍 ${r.addr}</div>
+              ${r.msg?`<div style="font-size:11px;color:var(--t2);margin-top:5px;background:var(--b3);border-radius:6px;padding:6px 9px;font-style:italic">"${r.msg}"</div>`:''}
+            </div>
+          </div>
+        </div>
+        <div class="req-actions">
+          <button class="btn b-gr bxs" onclick="respond('${r.id}','accepted')">✓ Accept</button>
+          <button class="btn b-rd bxs" onclick="respond('${r.id}','declined')">✕ Decline</button>
+          <button class="btn b-gh bxs" style="margin-left:auto" onclick="pTab(1,null);scrollChat()">💬 Chat</button>
+          <span style="font-size:10px;color:var(--t3)">${r.time}</span>
+        </div>
+      </div>`;
+    });
+  }
+  if(done.length){
+    h+=`<div class="divider" style="margin:10px 0">Handled</div>`;
+    done.forEach(r=>{
+      h+=`<div class="req-card ${r.status==='accepted'?'acc':'dec'}" style="margin-bottom:8px">
+        <div class="req-body" style="display:flex;align-items:center;gap:10px">
+          <div class="av" style="width:32px;height:32px;font-size:11px;background:var(--pug);color:var(--pu)">${initl(r.from)}</div>
+          <div style="flex:1">
+            <div style="font-size:12px;font-weight:700">${r.svc}</div>
+            <div style="font-size:11px;color:var(--t3)">${r.from} · ${r.date}</div>
+          </div>
+          <span class="badge ${r.status==='accepted'?'bg-gr':'bg-rd'}">${r.status==='accepted'?'✓ Accepted':'✕ Declined'}</span>
+        </div>
+      </div>`;
+    });
+  }
+  return h;
+}
+
+function respond(reqId,status){
+  const req=DB.requests.find(r=>r.id===reqId);
+  if(!req) return;
+  req.status=status;
+  const pn=DB.provNotifs.find(n=>n.reqId===reqId);
+  if(pn) pn.read=true;
+  const provName=activeProv?.biz||activeProv?.name||'Provider';
+  const uname=req.from;
+  DB.userNotifs.unshift({
+    id:uid(),type:status,reqId,
+    text:status==='accepted'?'Your request was accepted!':'Service currently unavailable',
+    sub:status==='accepted'
+      ?`${provName} confirmed your "${req.svc}" for ${req.date} during ${req.time}.`
+      :`${provName} can't take your "${req.svc}" request right now. Please try another time or reach out via chat.`,
+    read:false,time:ts()
+  });
+  const sysMsg=status==='accepted'
+    ?`Booking confirmed for ${req.svc} on ${req.date}`
+    :`Booking declined for ${req.svc}. Provider is unavailable.`;
+  DB.messages.push({id:uid(),from:'sys',text:sysMsg,time:ts()});
+  updateBadges();
+  if(status==='accepted') showToast(`Accepted: ${req.svc}`,'gr');
+  else showToast(`Declined: ${req.svc}`,'rd');
+  renderP();renderU();
+  flashUserNotif();
+}
+
+function flashUserNotif(){
+  const b=document.getElementById('uNotifBadge');
+  if(b) b.className='notif-badge blink';
+  document.getElementById('uChatDot').style.display='inline-block';
+}
+
+function renderUChat(){
+  const el=document.getElementById('uContent');
+  el.innerHTML=`<div style="display:flex;flex-direction:column;height:100%">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 0 10px 0;border-bottom:1px solid var(--br);margin-bottom:10px">
+      <div class="av" style="width:32px;height:32px;font-size:11px;background:var(--grb);color:var(--gr)">${initl(activeProv?.biz||activeProv?.name||'P')}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700">${activeProv?.biz||activeProv?.name||'Provider'}</div>
+        <div style="font-size:11px;color:var(--gr)">● Online</div>
+      </div>
+    </div>
+    <div id="uChatMsgs" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-height:200px;max-height:320px"></div>
+    <div style="display:flex;gap:8px;margin-top:auto">
+      <textarea id="uMsgInput" class="chat-input" placeholder="Type a message..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();uSend()}"></textarea>
+      <button class="send-btn" onclick="uSend()">➤</button>
+    </div>
+  </div>`;
+  renderChatMsgs('uChatMsgs','user');
+  scrollChatEl('uChatMsgs');
+}
+
+function renderPChat(){
+  const el=document.getElementById('pContent');
+  const uname=ROLE==='provider'?(DB.users[0]?.name||'Customer'):(ME?.name||'Customer');
+  el.innerHTML=`<div style="display:flex;flex-direction:column;height:100%">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 0 10px 0;border-bottom:1px solid var(--br);margin-bottom:10px">
+      <div class="av" style="width:32px;height:32px;font-size:11px;background:var(--pug);color:var(--pu)">${initl(uname)}</div>
+      <div>
+        <div style="font-size:13px;font-weight:700">${uname}</div>
+        <div style="font-size:11px;color:var(--gr)">● Online</div>
+      </div>
+    </div>
+    <div id="pChatMsgs" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-height:200px;max-height:320px"></div>
+    <div style="display:flex;gap:8px;margin-top:auto">
+      <textarea id="pMsgInput" class="chat-input" placeholder="Reply to customer..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();pSend()}"></textarea>
+      <button class="send-btn" style="background:var(--gr)" onclick="pSend()">➤</button>
+    </div>
+  </div>`;
+  renderChatMsgs('pChatMsgs','prov');
+  scrollChatEl('pChatMsgs');
+}
+
+function renderChatMsgs(elId,side){
+  const el=document.getElementById(elId);
+  if(!el) return;
+  el.innerHTML='';
+  if(!DB.messages.length){
+    el.innerHTML=`<div style="text-align:center;padding:24px;color:var(--t3);font-size:12px">No messages yet. Start the conversation!</div>`;
+    return;
+  }
+  DB.messages.forEach(m=>{
+    if(m.from==='sys'){
+      el.innerHTML+=`<div class="msg-sys">${m.text}</div>`;
+    } else {
+      const isMe=(side==='user'&&m.from==='user')||(side==='prov'&&m.from==='prov');
+      const cls=isMe?'msg-user':'msg-prov';
+      const align=isMe?'flex-end':'flex-start';
+      el.innerHTML+=`<div style="display:flex;flex-direction:column;align-items:${align}">
+        ${!isMe?`<div style="font-size:10px;color:var(--t3);margin-bottom:3px;padding:0 4px">${m.fromName}</div>`:''}
+        <div class="msg-bubble ${cls}">${m.text}</div>
+        <div class="msg-time" style="text-align:${isMe?'right':'left'};padding:0 4px">${m.time}</div>
+      </div>`;
+    }
+  });
+  scrollChatEl(elId);
+}
+
+function uSend(){
+  const inp=document.getElementById('uMsgInput');
+  const txt=inp?.value.trim();
+  if(!txt) return;
+  const uname=ROLE==='user'?ME.name:(DB.users[0]?.name||'Customer');
+  DB.messages.push({id:uid(),from:'user',fromName:uname,to:'prov',text:txt,time:ts()});
+  inp.value='';
+  renderChatMsgs('uChatMsgs','user');
+  document.getElementById('pChatDot').style.display='inline-block';
+  if(pActiveTab===1) renderPChat();
+  showTypingP();
+}
+
+function pSend(){
+  const inp=document.getElementById('pMsgInput');
+  const txt=inp?.value.trim();
+  if(!txt) return;
+  const pname=activeProv?.biz||activeProv?.name||'Provider';
+  DB.messages.push({id:uid(),from:'prov',fromName:pname,to:'user',text:txt,time:ts()});
+  inp.value='';
+  renderChatMsgs('pChatMsgs','prov');
+  document.getElementById('uChatDot').style.display='inline-block';
+  if(uActiveTab===1) renderUChat();
+}
+
+function showTypingP(){
+  if(pActiveTab!==1) return;
+  const el=document.getElementById('pChatMsgs');
+  if(!el) return;
+  const t=document.createElement('div');
+  t.id='typingIndicator';
+  t.style.cssText='display:flex;align-items:flex-start;gap:4px;padding:4px 0';
+  t.innerHTML=`<div class="msg-bubble msg-prov" style="padding:8px 12px;display:flex;gap:4px;align-items:center"><span class="typing-dot"></span><span class="typing-dot" style="animation-delay:.2s"></span><span class="typing-dot" style="animation-delay:.4s"></span></div>`;
+  el.appendChild(t);
+  scrollChatEl('pChatMsgs');
+}
+
+function scrollChatEl(id){const el=document.getElementById(id);if(el)el.scrollTop=el.scrollHeight;}
+function scrollChat(){setTimeout(()=>{scrollChatEl('uChatMsgs');scrollChatEl('pChatMsgs');},200);}
+
+function pServices(){
+  const svcs=DB.provServices||[];
+  if(!svcs.length) return `<div style="text-align:center;padding:30px 16px;color:var(--t3)"><div style="font-size:28px;margin-bottom:10px">🛠️</div>No services set up<br><button class="btn b-pu bsm" style="margin-top:12px" onclick="pTab(3,null)">Go to Setup</button></div>`;
+  let h=`<div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:10px">My Services (${svcs.length})</div>`;
+  const catMap={};
+  Object.entries(SVC_CATS).forEach(([c,ss])=>{const m=svcs.filter(s=>ss.includes(s));if(m.length)catMap[c]=m;});
+  Object.entries(catMap).forEach(([cat,ss])=>{
+    h+=`<div class="csm" style="margin-bottom:8px">
+      <div style="font-size:12px;font-weight:700;margin-bottom:7px;color:var(--t2)">${cat}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">${ss.map(s=>`<span class="badge bg-gr" style="font-size:10px">${s}</span>`).join('')}</div>
+    </div>`;
+  });
+  return h;
+}
+
+function pProfile(){
+  let h=`<div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:12px">Provider Setup</div>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="btn b-pu bsm" onclick="showSvcSetup()">Edit Services</button>
+    <button class="btn b-gh bsm" onclick="toggleAvail()">Toggle Availability</button>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="font-size:12px;font-weight:600;color:var(--t2);margin-bottom:10px">Provider Info</div>
+    <div style="font-size:13px;margin-bottom:6px"><span style="color:var(--t3)">Business:</span> <strong>${activeProv?.biz||activeProv?.name||'—'}</strong></div>
+    <div style="font-size:13px;margin-bottom:6px"><span style="color:var(--t3)">Services:</span> <strong>${(DB.provServices||[]).length} listed</strong></div>
+    <div style="font-size:13px"><span style="color:var(--t3)">Status:</span> <span class="badge ${activeProv?.available?'bg-gr':'bg-rd'}" style="font-size:11px">${activeProv?.available?'● Available':'○ Unavailable'}</span></div>
+  </div>
+  <div id="svcSetupArea"></div>`;
+  return h;
+}
+
+function showSvcSetup(){
+  const el=document.getElementById('svcSetupArea');
+  if(!el) return;
+  let h=`<div style="font-size:12px;font-weight:600;color:var(--t2);margin-bottom:10px">Select your services</div>`;
+  Object.entries(SVC_CATS).forEach(([cat,svcs])=>{
+    h+=`<div class="cat-title">${cat}</div>`;
+    svcs.forEach(s=>{
+      const sel=(DB.provServices||[]).includes(s);
+      h+=`<div class="svc-pick ${sel?'sel':''}" onclick="toggleSvcPick('${s.replace(/'/g,"\\'")}',this)">
+        <span style="font-size:13px">${s}</span>
+        <div class="svc-chk">${sel?'✓':''}</div>
+      </div>`;
+    });
+  });
+  h+=`<button class="btn b-gr bfull" style="margin-top:10px" onclick="saveSvcs()">Save Services</button>`;
+  el.innerHTML=h;
+}
+
+function toggleSvcPick(s,el){
+  const arr=DB.provServices||[];
+  const idx=arr.indexOf(s);
+  if(idx>=0){arr.splice(idx,1);el.classList.remove('sel');el.querySelector('.svc-chk').textContent='';}
+  else{arr.push(s);DB.provServices=arr;el.classList.add('sel');el.querySelector('.svc-chk').textContent='✓';}
+  DB.provServices=arr;
+}
+
+function saveSvcs(){
+  if(activeProv) activeProv.services=[...DB.provServices];
+  showToast(`${DB.provServices.length} services saved!`,'gr');
+  pTab(2,null);
+  if(uActiveTab===0) renderU();
+}
+
+function toggleAvail(){
+  if(activeProv) activeProv.available=!activeProv.available;
+  showToast(`Now ${activeProv?.available?'available':'unavailable'}`,'gr');
+  pTab(3,null);
+  if(uActiveTab===0) renderU();
+}
+
+function pNotifs(){
+  const notifs=DB.provNotifs;
+  if(!notifs.length) return `<div style="text-align:center;padding:40px 16px;color:var(--t3)"><div style="font-size:28px;margin-bottom:10px">🔔</div>No notifications</div>`;
+  let h=`<div style="font-size:13px;font-weight:700;color:var(--t2);margin-bottom:10px">Notifications</div>
+  <div style="background:var(--b1);border:1px solid var(--br);border-radius:12px;overflow:hidden">`;
+  notifs.forEach(n=>{
+    h+=`<div style="padding:12px 14px;border-bottom:1px solid var(--br);cursor:pointer;border-left:3px solid var(--am);background:${n.read?'transparent':'var(--amb)'}" onclick="markPRead('${n.id}')">
+      <div style="display:flex;gap:8px">
+        <span style="font-size:16px">📥</span>
+        <div>
+          <div style="font-size:13px;font-weight:600">${n.text}</div>
+          <div style="font-size:11px;color:var(--t2);margin-top:2px">${n.sub}</div>
+          <div style="font-size:10px;color:var(--t3);margin-top:4px">${n.time}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  return h+'</div>';
+}
+
+function updateBadges(){
+  const uU=DB.userNotifs.filter(n=>!n.read).length;
+  const pU=DB.provNotifs.filter(n=>!n.read).length;
+  const ub=document.getElementById('uNotifBadge');
+  const pb=document.getElementById('pNotifBadge');
+  if(ub){ub.style.display=uU?'flex':'none';ub.textContent=uU>9?'9+':uU;}
+  if(pb){pb.style.display=pU?'flex':'none';pb.textContent=pU>9?'9+':pU;}
+}
+
+document.addEventListener('click',e=>{
+  const pn=e.target.closest('[onclick*="pShowNotifs"]');
+  if(pn&&pActiveTab===3){document.getElementById('pContent').innerHTML=pNotifs();DB.provNotifs.forEach(n=>n.read=true);updateBadges();}
+});
+
+function showToast(msg,type=''){
+  let w=document.getElementById('__toasts');
+  if(!w){w=document.createElement('div');w.id='__toasts';w.style.cssText='position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:240px';document.body.appendChild(w);}
+  const el=document.createElement('div');
+  const colors={gr:'var(--gr)',rd:'var(--rd)',am:'var(--am)',pu:'var(--pu)'};
+  el.style.cssText=`background:var(--b2);border:1px solid var(--br2);border-left:3px solid ${colors[type]||'var(--pu)'};border-radius:8px;padding:10px 14px;font-size:13px;color:var(--t1);font-family:system-ui,sans-serif;pointer-events:auto;animation:toastIn .3s ease`;
+  el.textContent=msg;
+  if(!document.getElementById('__toastStyle')){const s=document.createElement('style');s.id='__toastStyle';s.textContent='@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}';document.head.appendChild(s);}
+  w.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),310);},2800);
+}
+</script>
